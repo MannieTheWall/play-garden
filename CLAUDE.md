@@ -10,4 +10,5 @@ Single-file web app (`index.html`) for preschoolers, served by GitHub Pages from
 - No personal information about any child or family in files or commits.
 - Do not weaken the grown-up lock or the break timer.
 - New colouring pictures go in the `PICS` array (regions tappable via `class="f"`); new puzzle scenes go in `SCENES` (400×400 SVG, distinct colours in each quadrant).
+- Quiz-style mini-games use `makeGame(id, title, def)` (see Shapes, Counting, Patterns, Odd one out, Animal sounds, Shadows), plus a home tile with `data-go="id"`. `def.round(level)` returns the prompt, spoken line and options; wrong taps only get a gentle hint.
 - After editing, check the script parses (`node --check` on the extracted script).
