@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Play Garden</title>
-<meta name="claude:search" content="A bright, ad-free play app for preschoolers with a doodle pad, tap-to-fill colouring pages, a bubble-popping game for colours, numbers and letters, a matching pairs memory game, a drag-and-drop picture puzzle, and gentle learning games for shapes, counting, patterns, odd one out, animal sounds and shadows. Big buttons, spoken prompts and gentle sounds, with a grown-up lock and a built-in break reminder. Similar to toddler learning and drawing apps for tablets.">
+<meta name="claude:search" content="A bright, ad-free play app for preschoolers with a doodle pad, tap-to-fill colouring pages, a bubble-popping game for colours, numbers and letters, a matching pairs memory game, a drag-and-drop picture puzzle, a dress-up game with hats, glasses and face paint, and gentle learning games for shapes, counting, patterns, odd one out, animal sounds and shadows. Big buttons, spoken prompts and gentle sounds, with a grown-up lock and a built-in break reminder. Similar to toddler learning and drawing apps for tablets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   <button class="tile" data-go="colours" style="background:#d6336c"><span class="pic"><svg viewBox="0 0 64 64"><circle cx="20" cy="22" r="13" fill="#e63946" stroke="#fff" stroke-width="4"/><circle cx="44" cy="22" r="13" fill="#3d8bfd" stroke="#fff" stroke-width="4"/><circle cx="32" cy="44" r="13" fill="#ffd23f" stroke="#fff" stroke-width="4"/></svg></span><b>Colours</b></button>
   <button class="tile" data-go="size" style="background:#1f8a8a"><span class="pic"><svg viewBox="0 0 64 64"><circle cx="24" cy="38" r="20" fill="#ffd23f" stroke="#fff" stroke-width="4"/><circle cx="52" cy="50" r="8" fill="#ffd23f" stroke="#fff" stroke-width="4"/></svg></span><b>Big and small</b></button>
   <button class="tile" data-go="letters" style="background:#7b4fc9"><span class="pic"><svg viewBox="0 0 64 64"><text x="32" y="44" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width="1">ABC</text></svg></span><b>Letters</b></button>
+  <button class="tile" data-go="dress" style="background:#c2410c"><span class="pic"><svg viewBox="0 0 64 64"><circle cx="32" cy="40" r="20" fill="#ffd8a8" stroke="#fff" stroke-width="4"/><polygon points="32,2 20,24 44,24" fill="#8f5de5" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="4" r="4" fill="#ff6fb5"/><circle cx="25" cy="38" r="3" fill="#2a2340"/><circle cx="39" cy="38" r="3" fill="#2a2340"/><circle cx="22" cy="46" r="4" fill="#ff6fb5" opacity=".6"/><circle cx="42" cy="46" r="4" fill="#ff6fb5" opacity=".6"/></svg></span><b>Dress up</b></button>
   <button class="tile" data-go="gallery" style="background:var(--green)"><span class="pic">🖼️</span><b>My pictures</b></button>
 </div>
 <svg class="ground" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q100 0 200 25T400 20V70H0z" fill="#4cbf4c"/><path d="M0 48Q120 28 240 46T400 40V70H0z" fill="#2e9e44"/></svg>
@@ -191,6 +192,26 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
   <button class="round" id="zNext" aria-label="Next picture">➡️</button>
 </div>
 <div class="zarea" id="zArea"><div id="zBoard"><div class="ghost"></div><div class="grid"></div></div></div>
+</section>
+
+<section class="scr" id="dress">
+<style>
+.ustage{flex:1;display:grid;place-items:center;padding:0 12px}
+#uSvg{width:100%;height:100%;max-height:100%;border-radius:24px}
+#uItems .tb{width:64px;height:64px;padding:3px;background:#fff}
+#uItems .tb svg{width:100%;height:100%}
+#uTabs .tb{font-size:28px}
+</style>
+<div class="bar">
+  <button class="round" data-go="home" aria-label="Home"></button>
+  <h2>Dress up</h2>
+  <button class="round" id="uLuck" aria-label="Surprise me">🎲</button>
+  <button class="round" id="uReset" aria-label="Start again">✨</button>
+  <button class="round" id="uSave" aria-label="Save picture">⭐</button>
+</div>
+<div class="thumbs" id="uFriends"></div>
+<div class="ustage"><svg id="uSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"></svg></div>
+<div class="tools"><div class="row" id="uTabs"></div><div class="row" id="uItems"></div></div>
 </section>
 
 <section class="scr" id="gallery">
@@ -556,6 +577,69 @@ makeGame('letters','Letters',{round(l){
   const ws=shuffle(AWORDS.slice()),t=ws[0],set=[t,...ws.filter(w=>w[0]!==t[0]).slice(0,3)];
   return{prompt:`Which one starts with <span class="big">${t[0]}</span>?`,say:`Which one starts with ${t[0]}?`,right:`Yes! ${t[2][0].toUpperCase()+t[2].slice(1)} starts with ${t[0]}.`,
     opts:shuffle(set.map(w=>({name:w[2],ok:w===t,html:w[1],wrong:`${w[2][0].toUpperCase()+w[2].slice(1)} starts with ${w[0]}. Try again!`})))}}});
+
+/* dress up: original friends, tap to add hats, glasses, face paint and more */
+const EYES=`<g fill="#2a2340"><circle cx="155" cy="215" r="12"/><circle cx="245" cy="215" r="12"/></g><g fill="#fff"><circle cx="159" cy="211" r="4"/><circle cx="249" cy="211" r="4"/></g>`;
+const FRIENDS=[
+ ['bear',`<g fill="#b5793e"><circle cx="105" cy="135" r="45"/><circle cx="295" cy="135" r="45"/></g><g fill="#e8b98a"><circle cx="105" cy="135" r="24"/><circle cx="295" cy="135" r="24"/></g><circle cx="200" cy="235" r="120" fill="#c98b4f"/><ellipse cx="200" cy="285" rx="58" ry="44" fill="#f1d2a8"/>${EYES}<ellipse cx="200" cy="268" rx="18" ry="12" fill="#2a2340"/><path d="M200 280v14M180 294q20 16 40 0" stroke="#2a2340" stroke-width="6" fill="none" stroke-linecap="round"/>`],
+ ['cat',`<g fill="#a7b0c4" stroke-linejoin="round"><polygon points="92,180 108,72 180,128"/><polygon points="308,180 292,72 220,128"/></g><g fill="#ffb3cf"><polygon points="112,150 120,100 158,130"/><polygon points="288,150 280,100 242,130"/></g><circle cx="200" cy="235" r="120" fill="#a7b0c4"/><ellipse cx="200" cy="290" rx="50" ry="34" fill="#e4e8f0"/>${EYES}<polygon points="187,262 213,262 200,277" fill="#ff6fb5"/><path d="M200 277q-12 18-26 8M200 277q12 18 26 8M150 280l-62-10M150 294l-60 8M250 280l62-10M250 294l60 8" stroke="#2a2340" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+ ['bunny',`<g fill="#fbf7ff" stroke="#d9cdea" stroke-width="5"><ellipse cx="150" cy="80" rx="30" ry="80" transform="rotate(-10 150 80)"/><ellipse cx="250" cy="80" rx="30" ry="80" transform="rotate(10 250 80)"/></g><g fill="#ffc4dd"><ellipse cx="150" cy="86" rx="14" ry="58" transform="rotate(-10 150 86)"/><ellipse cx="250" cy="86" rx="14" ry="58" transform="rotate(10 250 86)"/></g><circle cx="200" cy="235" r="120" fill="#fbf7ff" stroke="#d9cdea" stroke-width="5"/>${EYES}<ellipse cx="200" cy="265" rx="13" ry="10" fill="#ff6fb5"/><path d="M200 275v10M180 286q20 14 40 0" stroke="#2a2340" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#d9cdea" stroke-width="3"><rect x="188" y="292" width="12" height="16" rx="3"/><rect x="200" y="292" width="12" height="16" rx="3"/></g>`],
+ ['puppy',`<circle cx="200" cy="235" r="120" fill="#f3d9a4"/><circle cx="245" cy="212" r="34" fill="#d9a066"/><g fill="#8b5a2b"><ellipse cx="88" cy="225" rx="36" ry="78" transform="rotate(18 88 225)"/><ellipse cx="312" cy="225" rx="36" ry="78" transform="rotate(-18 312 225)"/></g><ellipse cx="200" cy="288" rx="54" ry="40" fill="#fff3dc"/>${EYES}<ellipse cx="200" cy="266" rx="20" ry="14" fill="#2a2340"/><path d="M200 280v12M180 292q20 14 40 0" stroke="#2a2340" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M192 298h16v14a8 8 0 0 1-16 0z" fill="#ff6fb5"/>`]];
+const heartAt=(x,y,k,f,st)=>`<path transform="translate(${x-50*k} ${y-50*k}) scale(${k})" d="${SHP.heart.match(/d="([^"]+)"/)[1]}" fill="${f}" stroke="${st}" stroke-width="${5/k}" stroke-linejoin="round"/>`;
+const starAt=(x,y,k,f,st)=>`<polygon transform="translate(${x-50*k} ${y-50*k}) scale(${k})" points="${SHP.star.match(/points="([^"]+)"/)[1]}" fill="${f}" stroke="${st}" stroke-width="${5/k}" stroke-linejoin="round"/>`;
+const flowerAt=(x,y,r,c)=>ring(5,a=>`<circle cx="${x+r*Math.sin(a*Math.PI/180)}" cy="${y-r*Math.cos(a*Math.PI/180)}" r="${r*.75}" fill="${c}"/>`)+`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="#ffd23f"/>`;
+const BRIDGE=`<path d="M189 212q11-10 22 0" stroke="#2a2340" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+const DRESS=[
+ {slot:'bg',icon:'🖼️',name:'Backgrounds',items:[
+  ['sky',`<rect width="400" height="400" fill="#bdeaff"/><g fill="#fff"><ellipse cx="70" cy="60" rx="40" ry="16"/><ellipse cx="330" cy="330" rx="44" ry="16"/></g>`],
+  ['pink spots',`<rect width="400" height="400" fill="#ffd6e8"/><g fill="#fff">${Array.from({length:16},(_,i)=>`<circle cx="${25+(i%4)*110+(i>>2)%2*50}" cy="${30+(i>>2)*100}" r="12"/>`).join('')}</g>`],
+  ['garden',`<rect width="400" height="400" fill="#c9f2ff"/><rect y="300" width="400" height="100" fill="#6cc551"/>${flowerAt(40,350,12,'#ff6fb5')}${flowerAt(360,360,12,'#8f5de5')}`],
+  ['night sky',`<rect width="400" height="400" fill="#1d2147"/>${[[40,50],[350,60],[60,330],[340,340],[30,200],[370,190]].map(([x,y])=>starAt(x,y,.28,'#ffd23f','#ffd23f')).join('')}`],
+  ['sunshine',`<rect width="400" height="400" fill="#fff3b0"/><circle cx="0" cy="0" r="90" fill="#ffd23f"/>${ring(8,a=>`<path d="M0 0L${Math.round(200*Math.cos(a*Math.PI/720))} ${Math.round(200*Math.sin(a*Math.PI/720))}" stroke="#ffe27a" stroke-width="14"/>`)}`]]},
+ {slot:'hat',icon:'🎩',name:'Hats',items:[
+  ['party hat',`<polygon points="200,22 145,128 255,128" fill="#8f5de5" stroke="#5a3fb0" stroke-width="5" stroke-linejoin="round"/><g fill="#ffd23f"><circle cx="200" cy="62" r="8"/><circle cx="182" cy="98" r="8"/><circle cx="220" cy="108" r="8"/></g><circle cx="200" cy="22" r="15" fill="#ff6fb5"/>`],
+  ['crown',`<polygon points="135,135 135,70 168,100 200,58 232,100 265,70 265,135" fill="#ffd23f" stroke="#e0a800" stroke-width="6" stroke-linejoin="round"/><circle cx="200" cy="112" r="11" fill="#e63946"/><circle cx="160" cy="118" r="7" fill="#3d8bfd"/><circle cx="240" cy="118" r="7" fill="#4cbf4c"/>`],
+  ['top hat',`<rect x="150" y="30" width="100" height="95" rx="6" fill="#2a2340"/><rect x="150" y="94" width="100" height="16" fill="#e63946"/><ellipse cx="200" cy="125" rx="85" ry="14" fill="#2a2340"/>`],
+  ['flower crown',Array.from({length:7},(_,i)=>{const t=(-155+i*130/6)*Math.PI/180;return flowerAt(200+118*Math.cos(t),235+118*Math.sin(t),15,['#ff6fb5','#fff','#8f5de5'][i%3])}).join('')],
+  ['cap',`<path d="M92 165a108 100 0 0 1 216 0z" fill="#3d8bfd"/><path d="M290 156q62-4 86 18q-44 12-92 6z" fill="#2f6fd6"/><circle cx="200" cy="68" r="10" fill="#2f6fd6"/>`],
+  ['big bow',`<g transform="translate(272 138) rotate(20)"><path d="M0 0L-52 -32v64zM0 0L52 -32v64z" fill="#ff6fb5" stroke="#e0559a" stroke-width="6" stroke-linejoin="round"/><circle r="15" fill="#e0559a"/></g>`]]},
+ {slot:'eyes',icon:'👓',name:'Glasses',items:[
+  ['round glasses',`<g fill="rgba(255,255,255,.3)" stroke="#2a2340" stroke-width="8"><circle cx="155" cy="215" r="34"/><circle cx="245" cy="215" r="34"/></g>${BRIDGE}<path d="M121 208l-28-8M279 208l28-8" stroke="#2a2340" stroke-width="8" stroke-linecap="round"/>`],
+  ['sunglasses',`<g fill="#2a2340"><rect x="114" y="190" width="80" height="52" rx="20"/><rect x="206" y="190" width="80" height="52" rx="20"/></g>${BRIDGE}<path d="M128 204l14-8M220 204l14-8" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`],
+  ['heart glasses',heartAt(155,215,.82,'rgba(230,57,70,.85)','#9d0208')+heartAt(245,215,.82,'rgba(230,57,70,.85)','#9d0208')+BRIDGE],
+  ['star glasses',starAt(155,215,.88,'rgba(255,210,63,.9)','#e0a800')+starAt(245,215,.88,'rgba(255,210,63,.9)','#e0a800')+BRIDGE],
+  ['eye mask',`<path fill-rule="evenodd" d="M92 215q0-45 55-45h106q55 0 55 45t-55 40q-35 0-53-18q-18 18-53 18t-55-40zM129 215a26 22 0 1 0 52 0a26 22 0 1 0-52 0zM219 215a26 22 0 1 0 52 0a26 22 0 1 0-52 0z" fill="#8f5de5" stroke="#5a3fb0" stroke-width="4"/>`]]},
+ {slot:'paint',icon:'🎨',name:'Face paint',items:[
+  ['rosy cheeks',`<g fill="#ff6fb5" opacity=".55"><circle cx="128" cy="275" r="24"/><circle cx="272" cy="275" r="24"/></g>`],
+  ['star paint',starAt(128,275,.42,'#ffd23f','#e0a800')+starAt(272,275,.42,'#ffd23f','#e0a800')],
+  ['heart paint',heartAt(128,275,.38,'#ff6fb5','#e0559a')+heartAt(272,275,.38,'#ff6fb5','#e0559a')],
+  ['rainbow paint',`<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M98 292a30 30 0 0 1 60 0" stroke="#e63946"/><path d="M106 292a22 22 0 0 1 44 0" stroke="#ffd23f"/><path d="M114 292a14 14 0 0 1 28 0" stroke="#3d8bfd"/></g>`],
+  ['freckles',`<g fill="#8b5a2b" opacity=".7">${[[118,262],[132,272],[120,282],[140,286],[282,262],[268,272],[280,282],[260,286]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`],
+  ['flower paint',flowerAt(128,275,13,'#8f5de5')+flowerAt(272,275,13,'#8f5de5')]]},
+ {slot:'extra',icon:'🎀',name:'Extras',items:[
+  ['bow tie',`<path d="M200 362l-46-26v52zM200 362l46-26v52z" fill="#e63946" stroke="#9d0208" stroke-width="5" stroke-linejoin="round"/><circle cx="200" cy="362" r="12" fill="#9d0208"/>`],
+  ['necklace',Array.from({length:9},(_,i)=>{const x=120+i*20,y=338+34*(1-((x-200)/85)**2);return`<circle cx="${x}" cy="${y.toFixed(1)}" r="10" fill="${['#e63946','#ffd23f','#3d8bfd','#4cbf4c','#8f5de5'][i%5]}" stroke="#fff" stroke-width="3"/>`}).join('')],
+  ['scarf',`<path d="M98 320q102 56 204 0l12 34q-114 62-228 0z" fill="#4cbf4c"/><path d="M248 352l38 6-10 42h-36z" fill="#4cbf4c"/><path d="M110 334q90 46 180 0M240 380h40" stroke="#ffd23f" stroke-width="6" fill="none"/>`],
+  ['balloon',`<path d="M345 390q-22-80 0-174" stroke="#2a2340" stroke-width="3" fill="none"/><ellipse cx="345" cy="164" rx="38" ry="46" fill="#ff9f1c"/><polygon points="345,208 336,220 354,220" fill="#ff9f1c"/><ellipse cx="332" cy="148" rx="8" ry="13" fill="#fff" opacity=".6"/>`],
+  ['butterfly',`<g transform="translate(70 80) rotate(-15)"><g fill="#ff6fb5"><ellipse cx="-20" cy="-12" rx="20" ry="24"/><ellipse cx="20" cy="-12" rx="20" ry="24"/></g><g fill="#8f5de5"><ellipse cx="-16" cy="18" rx="14" ry="16"/><ellipse cx="16" cy="18" rx="14" ry="16"/></g><ellipse cx="0" cy="2" rx="5" ry="28" fill="#2a2340"/></g>`]]}];
+const uSvg=$('#uSvg'),uOrder=['bg','base','paint','eyes','hat','extra'];let uF=0,uTab=1,uOn={};
+const uItem=(slot,i)=>DRESS.find(d=>d.slot===slot).items[i];
+function uDraw(){uSvg.innerHTML=uOrder.map(k=>k==='base'?FRIENDS[uF][1]:(uOn[k]!=null?`<g>${uItem(k,uOn[k])[1]}</g>`:'')).join('');uItems()}
+function uItems(){const d=DRESS[uTab],ghost=d.slot==='bg'?'':`<circle cx="200" cy="235" r="120" fill="#f0e6d6"/>`;
+  $('#uItems').innerHTML=d.items.map((it,i)=>`<button class="tb${uOn[d.slot]===i?' sel':''}" data-i="${i}" aria-label="${it[0]}"><svg viewBox="0 0 400 400">${ghost}${it[1]}</svg></button>`).join('');
+  $$('#uTabs .tb').forEach((b,i)=>b.classList.toggle('sel',i===uTab))}
+$('#uFriends').innerHTML=FRIENDS.map((f,i)=>`<button data-i="${i}" aria-label="${f[0]}"><svg viewBox="0 0 400 400">${f[1]}</svg></button>`).join('');
+$('#uTabs').innerHTML=DRESS.map((d,i)=>`<button class="tb" data-t="${i}" aria-label="${d.name}">${d.icon}</button>`).join('');
+function uPick(i){uF=i;$$('#uFriends button').forEach((b,j)=>b.classList.toggle('sel',j===i));uDraw()}
+$('#uFriends').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;snd.tap();uPick(+b.dataset.i);say(`Hello, ${FRIENDS[uF][0]}!`)});
+$('#uTabs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;snd.tap();uTab=+b.dataset.t;uItems();say(DRESS[uTab].name)});
+$('#uItems').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const d=DRESS[uTab],i=+b.dataset.i;
+  if(uOn[d.slot]===i&&d.slot!=='bg'){delete uOn[d.slot];snd.tap()}else{uOn[d.slot]=i;snd.pop();say(d.items[i][0])}uDraw()});
+$('#uLuck').addEventListener('click',()=>{DRESS.forEach(d=>{if(d.slot==='bg'||Math.random()<.75)uOn[d.slot]=rnd(d.items.length);else delete uOn[d.slot]});snd.yay();say('Ta-da!');uDraw()});
+$('#uReset').addEventListener('click',()=>{uOn={bg:0};snd.pop();uDraw()});
+$('#uSave').addEventListener('click',()=>{const xml=new XMLSerializer().serializeToString(uSvg),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,600,600);g.drawImage(img,0,0,600,600);addGallery(c.toDataURL('image/jpeg',.8))};img.onerror=()=>toast('Could not save this one');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)});
+uOn={bg:0};uPick(0);
+enters.dress=()=>{uDraw();say('Pick a friend and dress them up!')};
 
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='doodle')fitCanvas();if(cur==='pairs')pFit();if(cur==='puzzle'&&zG&&Math.abs(zArea.clientWidth-zG.W)+Math.abs(zArea.clientHeight-zG.H)>40)zStart()},200)});
 
