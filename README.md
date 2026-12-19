@@ -16,6 +16,7 @@ A safe, ad-free play app for preschoolers (about 3–5 years old), built as one 
 - **Colours**: find a colour, then find the thing that is that colour
 - **Big and small**: tap the biggest or the smallest
 - **Letters**: find the letter, then pick what starts with it
+- **Dress up**: pick a bear, cat, bunny or puppy and add hats, glasses, face paint, extras and backgrounds; 🎲 for a surprise, ⭐ to save
 - **My pictures**: saved drawings, kept only on the device
 
 Grown-up settings sit behind a 3-second press on the gear button: play-time limit with a friendly break screen, sound and voice toggles.
